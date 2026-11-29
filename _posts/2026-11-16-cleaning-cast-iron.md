@@ -43,15 +43,18 @@ Use hot water and a scrub brush or a chain-mail scrubber. **You don't need soap.
 
 ![Step 3: dry it on the heat]({{ '/assets/img/cast-iron-step3-dry.jpg' | relative_url }})
 
-Wipe it with a towel, then put it on the stove on medium heat for **about 5 minutes**. The water will be gone in a minute or two. Leave it on anyway. A towel alone leaves the metal damp, and damp metal rusts by morning.
+Wipe it with a towel first. A towel alone leaves the metal damp, and damp metal rusts by morning, so finish drying it with heat:
 
-This step also **sanitizes** the pan. After a few minutes the metal is much hotter than boiling water, and [bacteria can't survive that heat](https://www.americastestkitchen.com/articles/5037-is-it-ok-to-use-soap-on-cast-iron). The heat does the job that soap does on other dishes. That's why cast iron gets heated, not soaped.
+- **Skillets and pans:** put it on the stove on medium heat for **about 5 minutes**. The water will be gone in a minute or two. Leave it on anyway.
+- **Dutch ovens:** put it in the oven at **250°F for 10 to 15 minutes**. Don't put a Dutch oven on the stove to dry.
+
+This step also **sanitizes** the pan. Once it's heated through, the metal is much hotter than boiling water, and [bacteria can't survive that heat](https://www.americastestkitchen.com/articles/5037-is-it-ok-to-use-soap-on-cast-iron). The heat does the job that soap does on other dishes. That's why cast iron gets heated, not soaped.
 
 ### 4. Wipe on a thin coat of oil
 
 ![Step 4: wipe on a thin coat of oil]({{ '/assets/img/cast-iron-step4-oil.jpg' | relative_url }})
 
-While it's still warm, put a few drops of cooking oil on a paper towel and rub it over the whole inside. Then wipe again until it looks almost dry. Too much oil gets sticky.
+While it's still warm, put a few drops of oil on a paper towel. Use a high smoke point oil (like vegetable or canola oil) or extra virgin olive oil. Rub it over the whole inside. Then wipe again until it looks almost dry. Too much oil gets sticky.
 
 ### 5. Store it dry
 
