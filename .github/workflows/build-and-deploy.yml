@@ -62,16 +62,6 @@ jobs:
             docker push ghcr.io/${{ github.repository_owner }}/troop500-pandoc:latest
           fi
 
-      - name: Save pandoc image
-        run: docker save ghcr.io/${{ github.repository_owner }}/troop500-pandoc:latest | gzip > pandoc-image.tar.gz
-
-      - name: Upload pandoc image artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: pandoc-image
-          path: pandoc-image.tar.gz
-          retention-days: 1
-
   prepare-jekyll:
     runs-on: ubuntu-latest
     steps:
@@ -109,16 +99,6 @@ jobs:
             docker push ghcr.io/${{ github.repository_owner }}/troop500-jekyll:latest
           fi
 
-      - name: Save jekyll image
-        run: docker save ghcr.io/${{ github.repository_owner }}/troop500-jekyll:latest | gzip > jekyll-image.tar.gz
-
-      - name: Upload jekyll image artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: jekyll-image
-          path: jekyll-image.tar.gz
-          retention-days: 1
-
   build-appendix-pdfs:
     runs-on: ubuntu-latest
     needs: prepare-pandoc
@@ -126,15 +106,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Download pandoc image artifact
-        uses: actions/download-artifact@v8
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
         with:
-          name: pandoc-image
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Load pandoc image
-        run: |
-          docker load < pandoc-image.tar.gz
-          rm pandoc-image.tar.gz
+      - name: Pull pandoc image
+        # prepare-pandoc pushed it to GHCR; an artifact copy cost about 200 MB of Actions storage a run
+        run: docker pull ghcr.io/${{ github.repository_owner }}/troop500-pandoc:latest
 
       - name: Build Appendix PDFs
         run: |
@@ -159,15 +140,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Download pandoc image artifact
-        uses: actions/download-artifact@v8
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
         with:
-          name: pandoc-image
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Load pandoc image
-        run: |
-          docker load < pandoc-image.tar.gz
-          rm pandoc-image.tar.gz
+      - name: Pull pandoc image
+        # prepare-pandoc pushed it to GHCR; an artifact copy cost about 200 MB of Actions storage a run
+        run: docker pull ghcr.io/${{ github.repository_owner }}/troop500-pandoc:latest
 
       - name: Build Handbook PDF
         run: |
@@ -216,15 +198,16 @@ jobs:
           name: scoutbook-events
           path: ./_data/
 
-      - name: Download jekyll image artifact
-        uses: actions/download-artifact@v8
+      - name: Log in to GHCR
+        uses: docker/login-action@v4
         with:
-          name: jekyll-image
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Load jekyll image
-        run: |
-          docker load < jekyll-image.tar.gz
-          rm jekyll-image.tar.gz
+      - name: Pull jekyll image
+        # prepare-jekyll pushed it to GHCR; an artifact copy cost about 200 MB of Actions storage a run
+        run: docker pull ghcr.io/${{ github.repository_owner }}/troop500-jekyll:latest
 
       - name: Compute site URL and config override
         run: |
